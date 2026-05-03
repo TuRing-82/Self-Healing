@@ -1,0 +1,6 @@
+{
+  "name": "KubePulse",
+  "description": "A self-healing microservices simulator with real distributed Node.js processes, Kubernetes orchestration, and Prometheus monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

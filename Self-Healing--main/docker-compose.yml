@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  orchestrator:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - api-gateway
+      - user-service
+      - order-service
+      - payment-service
+
+  api-gateway:
+    build: ./services/api-gateway
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+
+  user-service:
+    build: ./services/user-service
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+
+  order-service:
+    build: ./services/order-service
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+
+  payment-service:
+    build: ./services/payment-service
+    ports:
+      - "3004:3004"
+    environment:
+      - PORT=3004
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
